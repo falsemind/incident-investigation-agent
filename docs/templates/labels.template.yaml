@@ -1,0 +1,25 @@
+schema_version: '0.1'
+case_id: case_0000
+catalog_id: TBD
+status: draft
+capture_id: capture_0000
+variant_of: null
+reproduction:
+  method: controlled_live
+  steps: []
+  restore: []
+  application_revision: null
+  injected_conditions: []
+expected_assessment:
+  operation_status: unknown
+  diagnosis_status: insufficient_evidence
+  observable_facts: []
+  required_supported_factors: []
+  optional_supported_factors: []
+  observed_impacts: []
+  unsupported_claims: []
+  relevant_missing_evidence: []
+  acceptable_next_steps: []
+verification:
+  reviewed: false
+  notes: []

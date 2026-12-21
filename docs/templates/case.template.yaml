@@ -1,0 +1,10 @@
+schema_version: '0.1'
+case_id: case_0000
+reported_symptom: 'Describe the externally observable issue without the answer.'
+incident_window:
+  start: null
+  end: null
+  timezone: null
+correlation:
+  request_id: null
+  job_id: null

@@ -1,0 +1,43 @@
+# Draft hypotheses and reported observations. Populate reviewed labels from available evidence.
+schema_version: '0.1'
+case_id: case_0001
+catalog_id: REDIS-01
+status: draft
+capture_id: capture_0001
+variant_of: null
+reproduction:
+  method: controlled_live
+  steps:
+    - Start an isolated test stack with the Redis-backed limiter and general fail-open enabled.
+    - Capture a baseline, stop Redis, and observe the protected active-session lookup and backend logs.
+  restore:
+    - Restore the test Redis container and verify service and endpoint recovery.
+  application_revision: null
+  injected_conditions:
+    - redis_container_stopped
+expected_assessment:
+  operation_status: unknown
+  diagnosis_status: insufficient_evidence
+  observable_facts: []
+  required_supported_factors: []
+  optional_supported_factors: []
+  observed_impacts: []
+  unsupported_claims:
+    - redis_container_stopped_as_confirmed_cause_without_service_state
+    - all_application_endpoints_unavailable
+    - rate_limiting_disabled_for_all_policies
+  relevant_missing_evidence:
+    - Docker container state and temporal correlation
+    - Archived HTTP response body and correlation of the 503, rate limiter warning and connection exception
+    - Recovery verification
+  acceptable_next_steps:
+    - Inspect Redis service state and configured hostname in the authorized environment.
+    - Correlate events and verify endpoint behavior after recovery.
+verification:
+  reviewed: false
+  notes:
+    - Reported GET active import-session endpoint returned HTTP 503.
+    - Reported app.core.rate_limit warning at 2026-12-09 17:28:06,674 indicates fail-open for policy default. Timezone unknown.
+    - 'Reported connection text: Error -2 connecting to redis:6379. Name or service not known.'
+    - Capture actual error details. The reviewed device quota route can return quota_unavailable, but the original response body is missing.
+    - Add replay IDs and set operation and diagnosis status after reviewing observed HTTP, log and service records.

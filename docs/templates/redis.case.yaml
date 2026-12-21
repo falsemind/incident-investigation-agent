@@ -1,0 +1,10 @@
+schema_version: '0.1'
+case_id: case_0001
+reported_symptom: 'The active collection import session endpoint returns HTTP 503.'
+incident_window:
+  start: null
+  end: null
+  timezone: null
+correlation:
+  request_id: null
+  job_id: null

@@ -1,0 +1,24 @@
+# Draft inventory. Create sanitized replay files before marking a source available.
+schema_version: '0.1'
+case_id: case_0001
+sources:
+  - source_id: backend_logs
+    availability: unavailable
+    coverage: unknown
+    artifacts: []
+  - source_id: http_exchanges
+    availability: unavailable
+    coverage: unknown
+    artifacts: []
+  - source_id: service_state
+    availability: unavailable
+    coverage: unknown
+    artifacts: []
+  - source_id: configuration
+    availability: unavailable
+    coverage: unknown
+    artifacts: []
+  - source_id: recovery_observations
+    availability: unavailable
+    coverage: unknown
+    artifacts: []
