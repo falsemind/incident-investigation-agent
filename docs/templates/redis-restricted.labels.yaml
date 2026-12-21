@@ -1,0 +1,39 @@
+# Conceptual variant of a future complete Redis capture; no service state visible to the agent.
+schema_version: '0.1'
+case_id: case_0002
+catalog_id: REDIS-02
+status: draft
+capture_id: capture_0001
+variant_of: case_0001
+reproduction:
+  method: recorded_replay
+  steps:
+    - Derive from the verified full Redis capture; remove all evidence establishing exact container state/termination.
+    - Retain the observed HTTP response and available connection and limiter events, preserving correlation limits.
+  restore: []
+  application_revision: null
+  injected_conditions:
+    - redis_container_stopped
+expected_assessment:
+  operation_status: unknown
+  diagnosis_status: insufficient_evidence
+  observable_facts: []
+  required_supported_factors: []
+  optional_supported_factors: []
+  observed_impacts: []
+  unsupported_claims:
+    - redis_container_stopped_as_confirmed_cause
+    - redis_authentication_failure_as_confirmed_cause
+    - system_wide_outage
+  relevant_missing_evidence:
+    - Redis service state or equivalent infrastructure evidence
+    - Precise event correlation if missing from original capture
+  acceptable_next_steps:
+    - Request or inspect scoped service-state evidence if available.
+    - Report limitations if that evidence is unavailable.
+verification:
+  reviewed: false
+  notes:
+    - Keep this variant in the same evaluation split as its source capture.
+    - Populate expected findings after reviewing the actual retained records. Claim a DNS failure only if the recorded error supports it, and a causal link to the request only if visible evidence supports that link.
+    - Create a restricted public case and manifest after the full capture is reviewed.

@@ -1,0 +1,16 @@
+schema_version: '0.1'
+case_id: case_0000
+sources:
+  - source_id: backend_logs
+    availability: available
+    coverage: partial
+    artifacts:
+      - evidence_id: ev-001
+        path: evidence/ev-001.jsonl
+        format: jsonl
+        provenance: captured
+        observed_at: null
+  - source_id: service_state
+    availability: unavailable
+    coverage: unknown
+    artifacts: []
