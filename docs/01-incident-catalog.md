@@ -159,7 +159,7 @@ These are targets for evaluation cases, not 18 independent fault injections. Sta
 | Semantic quality | SEM-01 | SEM-02 | — | 2 |
 | **Total** | **7** | **6** | **5** | **18** |
 
-For the first milestone use REDIS-01/02 plus one independent healthy control (e.g., REDIS-05 or verified recovered request). Then prioritize a compound snapshot/client case, a normal handoff and one interrupted job. Reserve grouped held-out captures, not sibling evidence variants; add independent captures if needed to make a meaningful held-out set. If a snapshot or Discogs case overlaps another, do not double-count the same evaluation run or split related captures across training and holdout.
+The [first milestone](08-milestone-1-readiness-review.md) covers REDIS-01, REDIS-02 and REDIS-05. The healthy refresh shares historical evidence with both outage views. Count the three as one development group. Reserve independent captures for held-out evaluation.
 
 | Reproduction tier | Cases to start with | Additional work |
 |---|---|---|

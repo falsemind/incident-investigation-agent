@@ -1,0 +1,8 @@
+{
+  "evidence_id": "ev-025",
+  "source_id": "service_state",
+  "observed_at": "2026-12-26T18:44:31.178839500Z",
+  "source": "docker.events",
+  "container": "vinyl_redis",
+  "action": "health_status: healthy"
+}

@@ -42,7 +42,7 @@ Priority: understand retrieval, context construction, tool contracts, state, sto
 | Metadata | Standard image jobs check local releases and then the PostgreSQL Discogs snapshot before requesting eligible live client search. Text jobs have a separate search order. Cover-art has its own search and ranking flow. |
 | Discogs | Live identification search is a mobile continuation. The account token is optional, and a handoff can occur without one. The backend still handles credential and quota coordination and can receive client-produced results. |
 | Job ownership | Identification persists status in PostgreSQL and executes work through FastAPI background tasks. Collection import uses a mobile runner and backend session coordination. Diagnose each using its own lifecycle. |
-| Redis | The general limiter can fail open. Other Redis-backed calls have separate behavior. The historical 503 and DNS error are useful leads, with request attribution and Docker state still to capture. |
+| Redis | The Android capture shows the general limiter warning alongside two protected 503 responses. The device quota check can reject a request when Redis is unreachable. Exact warning attribution remains open. |
 | OCR/VLM | MLX HTTP request timeout, Paddle prediction wait and hybrid visual deadline are separate boundaries. Current tests cover examples of OCR noise filtering. The exact historical model response remains unavailable. |
 
 Use the [source validation notes](07-vinyl-listen-source-validation.md) for file, symbol and configuration references. The [catalog](01-incident-catalog.md) records the reproduction tier and evidence needed for each candidate.
@@ -67,6 +67,7 @@ The assistant should identify supported causes, contributing conditions, immedia
 | [05 — Evidence and capture](05-evidence-and-capture.md) | Required diagnostic inputs, redaction and capture procedure |
 | [06 — Evaluation and implementation plan](06-evaluation-and-plan.md) | Experiments, rubric, capture gates and provisional implementation sequence |
 | [07 — Vinyl Listen source validation](07-vinyl-listen-source-validation.md) | Architecture, lifecycle, defaults, log events, test seams and review gaps |
+| [08 — Milestone 1 review](08-milestone-1-readiness-review.md) | Approved development cases, corpus fingerprints, scoring limits and replay acceptance |
 | [YAML examples](templates/README.md) | Parseable draft templates and a provisional Redis example |
 
 Agent contracts and case IDs remain proposals. Use source and test evidence to select cases, then use captured runtime evidence to approve each expected outcome.

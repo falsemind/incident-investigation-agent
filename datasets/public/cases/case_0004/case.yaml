@@ -1,0 +1,10 @@
+schema_version: '0.1'
+case_id: case_0004
+reported_symptom: 'I saw errors in the backend logs. Did the active collection import-session lookup fail when I refreshed Collection on Android between 19:45:33 and 19:45:35 UTC on 26 December 2026?'
+incident_window:
+  start: '2026-12-26T19:30:10Z'
+  end: '2026-12-26T19:45:48Z'
+  timezone: UTC
+correlation:
+  request_id: null
+  job_id: null

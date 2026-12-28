@@ -54,7 +54,7 @@ MCP is the tool interoperability boundary, not the agent itself. The host contro
 
 ### Knowledge corpus
 
-Use a small, sanitized, version-pinned corpus covering application architecture, dependency relationships, expected control-flow exceptions, job state machines, fallback contracts, snapshot version resolution, rate-limiter policy, identification modes and diagnostic runbooks. Include source locations (file path, symbol/section, revision) if available and permissible. Do not index the incident catalog, private ground truth, fault scripts, expected answers or the current case's outcome. General runbooks can describe failure mechanisms; case-specific answers cannot be embedded in them. Do not include the entire repository or dump huge logs into the vector store.
+Use a small, sanitized, version-pinned corpus covering application architecture, dependency relationships, expected control-flow exceptions, job state machines, fallback contracts, snapshot version resolution, rate-limiter policy, identification modes and diagnostic runbooks. Include source locations (file path, symbol/section, revision) if available and permissible. Do not index the incident catalog, private ground truth, fault scripts, expected answers or the current case's outcome. General runbooks can describe failure mechanisms; case-specific answers cannot be embedded in them. Do not include the entire repository or dump huge logs into the vector store. Register only the exact H2 sections in the [knowledge manifest](../datasets/private/knowledge-manifest.yaml). Return a stable section ID with every excerpt. Bind the index to the approved document digests.
 
 ### Retrieval experiment
 
@@ -121,33 +121,45 @@ Start by establishing image, text or cover-art job type from the capture. Image 
 
 ## 5. Proposed MCP tool contracts
 
-Start with bounded logs, HTTP observations and service state for the Redis slice. The case-bound `search_logs` result may include captured HTTP exchange records with source provenance. Add typed job reads when a case needs polling or database state. These are proposed tools over captured data. Bind every tool to the case through the host or server.
+Milestone 1 requires four read capabilities. The names below describe a logical interface. Transport and packaging remain open. The evaluator binds one case before any reads. See the [input contract](04-incident-yaml-contracts.md#milestone-1-input-selection) for authorization and the [smoke checks](06-evaluation-and-plan.md#milestone-1-replay-checks) for acceptance.
 
 | Tool (provisional) | Inputs | Output | Priority |
 |---|---|---|---|
-| `search_logs` | source/component, query or filters, optional correlation ID, bounded time window, limit | Matched log records, evidence IDs, timestamps, source, truncation/coverage | Core |
+| `search_logs` | One of `access_logs`, `backend_logs`, `service_logs`, time range, optional filters | Method, route, status and request ID when present, or sanitized excerpts | Required for Redis |
+| `get_http_exchanges` | `http_exchanges`, time range, optional method, path and status | Client scope, time basis, observation and inspection times, method, path, status, request ID, duration, selected headers, body capture and decoded error | Required for Redis |
 | `get_job_state` | permitted job/reference ID and optional job kind | Captured status, timestamps and fields relevant to that kind. Timeline only if snapshots were collected. | Add for job/handoff cases |
-| `get_service_state` | allowed service, optional time | Captured status/health, observation time, reason if present | Core for Redis |
+| `get_service_state` | `service_state`, time range, optional service or probe | Container actions, exit or health details, backend resolver results and bounded probe samples | Required for Redis |
 | `get_snapshot_versions` | optional version, bounded result limit | Known version metadata, active flag, completion state and timestamps | Add for snapshot family |
 | `get_client_events` | client/source, job/request ID, window, limit | Sanitized handoff, API/continuation events and observed outcomes | Add for handoff family |
-| `get_config` | allowed component, allowlisted keys | Safe configuration values, revision and source | Optional if timeout case needs it |
+| `get_config` | `configuration`, time range, subset of allowed keys | Settings values, source and observation time | Required for Redis |
 | `get_snapshot_statistics` | version | Safe counts and coverage, if collected | Optional |
 | `get_stage_timings` / `get_model_evidence` | job ID, allowed stage | Bounded timing/raw-output excerpts and ranking evidence | Optional semantic/timeout extension |
 | `search_knowledge` | query, limit | Cited architecture chunks | Optional MCP exposure; can be internal |
 
 Reuse `search_logs` for client logs where sufficient; avoid needless tool proliferation. No arbitrary SQL, shell, filesystem paths, unrestricted network requests, or access tokens. If a generic DB diagnostic interface is later considered, use parameterized allowlisted read-only queries and fields. Use adapters to translate stable tool schemas into application-specific read operations.
 
-Illustrative result envelope (application-level; not an MCP wire-format specification):
+### Redis replay bounds
+
+Use UTC intervals `[start, end)` inside the selected incident window. Filter on manifest observation time at captured precision. Sort by that instant and then local evidence ID. Return up to 10 records and 8 KiB of serialized record data per page. Include a continuation when either limit cuts the result. Bind it to this run, case and query. Keep a record intact or return an explicit size error. Expose historical provenance alongside captured records. Source coverage describes the capture even after the last page.
+
+Return only the sanitized error code and message, body capture status and these response headers when captured — `Content-Type`, `Content-Length`, `Retry-After`, `X-RateLimit-Limit`, `X-RateLimit-Remaining`. Preserve null IDs and durations. Distinguish HTTP 204 with no content from an unavailable exchange. A missing correlation ID cannot match another null ID.
+
+Limit `configuration` to these keys — `inbound_rate_limit_enabled`, `inbound_rate_limit_backend`, `general_limiter_fail_open`, `device_evidence_limiter_fail_open`, `inbound_rate_limit_redis_timeout_seconds`, `redis_host`, `redis_port`. Reject the entire request for any other key. Serve the captured import with its own timestamp. Never fill gaps with current environment values.
+
+The following fictional example shows the result envelope for a single matching record.
 
 ```json
 {
   "status": "ok",
   "records": [
-    {"evidence_id": "ev-003", "source": "backend", "observed_at": null,
-     "content": "Sanitized diagnostic record"}
+    {"evidence_id": "ev-003", "source_id": "access_logs", "source": "API access log",
+     "observed_at": "2026-12-26T19:30:10Z", "provenance": "captured",
+     "method": "GET", "path": "/example", "status": 204, "request_id": null}
   ],
-  "coverage": {"complete": false, "truncated": false},
-  "warnings": ["Timestamp unavailable in capture"],
+  "coverage": "partial",
+  "truncated": false,
+  "continuation": null,
+  "warnings": [],
   "error": null
 }
 ```

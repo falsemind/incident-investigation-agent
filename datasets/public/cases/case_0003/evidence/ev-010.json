@@ -1,0 +1,11 @@
+{
+  "evidence_id": "ev-010",
+  "source_id": "access_logs",
+  "observed_at": "2026-12-26T19:29:57.122457970Z",
+  "source": "vinyl_backend",
+  "method": "GET",
+  "path": "/api/v1/health/",
+  "protocol": "HTTP/1.1",
+  "status": 200,
+  "request_id": null
+}

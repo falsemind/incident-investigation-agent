@@ -2,7 +2,7 @@
 
 **Status:** Draft. Python-oriented layout reflecting existing experience; exact package/module names, dependency manager and frameworks to be selected later. Do not scaffold every module before the first working slice.
 
-The [source validation notes](07-vinyl-listen-source-validation.md) describe the reference application and belong with design materials. At capture time, include log records, HTTP exchanges and Redis service observations in the first case's replay evidence. Add job snapshots and device evidence when a case needs them.
+The [source validation notes](07-vinyl-listen-source-validation.md) and [milestone review](08-milestone-1-readiness-review.md) are evaluator references. The tree illustrates a possible implementation. The [approved inputs](../datasets/private/milestone-1.yaml) define the actual data boundary.
 
 ## 1. Independent repository
 
@@ -54,7 +54,7 @@ incident-investigation-agent/
 ├── datasets/
 │   ├── public/                      # Case-scoped reports and replay evidence
 │   │   └── cases/
-│   │       └── case_0001/
+│   │       └── case_0002/
 │   │           ├── case.yaml
 │   │           ├── manifest.yaml
 │   │           └── evidence/
@@ -62,9 +62,12 @@ incident-investigation-agent/
 │   │               └── ev-002.json
 │   └── private/                     # Harness-only; exclude from agent runtime
 │       ├── labels/
-│       │   └── case_0001.yaml
+│       │   └── case_0002.yaml
 │       ├── lineage.yaml             # Capture grouping and derivation metadata
-│       └── splits.yaml              # Development/holdout assignment
+│       ├── milestone-1.yaml         # Positive case list and inventory paths
+│       ├── knowledge-manifest.yaml  # Document hashes and section IDs
+│       ├── SHA256SUMS              # Paths relative to datasets/
+│       └── splits.yaml             # Shared capture group
 ├── incident_lab/                   # Human/evaluator-only, no agent access
 │   ├── capture/                     # Manual or small scripted capture helpers
 │   └── recipes/                     # Reproduction and restoration notes
@@ -91,7 +94,7 @@ Suggested ignored material: `.env`, local credentials, private/raw captures, loc
 
 ## 3. First vertical slice (minimal files)
 
-Initially, implement just a CLI/host, a report contract, one replay MCP server, log and service-state tools, one small knowledge document, the Redis case pair, and an evaluation runner with a healthy control. Add state/retrieval separation, more adapters and scoring as demonstrated needs arise. Existing Python/Pytest experience can be leveraged for unit/integration coverage and a simple experiment runner.
+The first comparison needs all six [source types](02-agent-architecture.md#redis-replay-bounds), three isolated public views and the nine approved knowledge documents. Verify the [replay checks](06-evaluation-and-plan.md#milestone-1-replay-checks) before scoring.
 
 Illustrative commands only (not implemented):
 
@@ -99,7 +102,7 @@ Illustrative commands only (not implemented):
 # Index sanitized architecture knowledge
 incident-agent ingest --corpus knowledge_base/vinyl_listen
 # Investigate one scoped recorded case
-incident-agent investigate --case case_0001
+incident-agent investigate --case case_0002
 # Compare configurations on a development split
 python -m evaluations.runner --split development --config baseline
 ```

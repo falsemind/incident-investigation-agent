@@ -1,0 +1,21 @@
+{
+  "evidence_id": "ev-042",
+  "source_id": "service_state",
+  "observed_at": "2026-12-26T19:31:26.017Z",
+  "source": "docker.inspect",
+  "time_basis": "collector time immediately after inspection",
+  "containers": [
+    {
+      "name": "vinyl_backend",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-26T18:26:29.91173443Z"
+    },
+    {
+      "name": "vinyl_redis",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-26T19:30:52.010579968Z"
+    }
+  ]
+}

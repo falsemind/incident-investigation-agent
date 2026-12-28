@@ -1,0 +1,8 @@
+{
+  "evidence_id": "ev-020",
+  "source_id": "backend_logs",
+  "observed_at": "2026-12-26T18:44:53.871538969Z",
+  "source": "vinyl_backend",
+  "excerpt": "socket.gaierror: [Errno -2] Name or service not known",
+  "request_id": null
+}

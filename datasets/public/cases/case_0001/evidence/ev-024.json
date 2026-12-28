@@ -1,0 +1,7 @@
+{
+  "evidence_id": "ev-024",
+  "source_id": "service_logs",
+  "observed_at": "2026-12-26T18:44:26.198570304Z",
+  "source": "vinyl_redis",
+  "message": "Ready to accept connections tcp"
+}

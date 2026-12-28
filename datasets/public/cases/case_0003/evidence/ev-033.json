@@ -1,0 +1,12 @@
+{
+  "evidence_id": "ev-033",
+  "source_id": "service_state",
+  "observed_at": "2026-12-26T19:30:06.842118461Z",
+  "source": "docker.inspect",
+  "time_field": "State.FinishedAt",
+  "container": "vinyl_redis",
+  "started_at": "2026-12-26T18:49:46.262853674Z",
+  "status_at_inspection": "exited",
+  "exit_code": 0,
+  "oom_killed": false
+}

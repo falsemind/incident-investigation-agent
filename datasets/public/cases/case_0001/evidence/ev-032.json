@@ -1,0 +1,12 @@
+{
+  "evidence_id": "ev-032",
+  "source_id": "service_state",
+  "observed_at": "2026-12-26T18:49:07.532203Z",
+  "source": "vinyl_backend diagnostic process",
+  "operation": "socket.getaddrinfo",
+  "host": "redis",
+  "port": 6379,
+  "result": "gaierror",
+  "errno": -2,
+  "detail": "Name or service not known"
+}

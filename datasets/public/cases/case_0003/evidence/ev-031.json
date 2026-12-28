@@ -1,0 +1,7 @@
+{
+  "evidence_id": "ev-031",
+  "source_id": "service_logs",
+  "observed_at": "2026-12-26T19:30:06.743188377Z",
+  "source": "vinyl_redis",
+  "message": "Received SIGTERM scheduling shutdown..."
+}

@@ -95,7 +95,18 @@ Separate injected conditions from maximum supportable diagnosis. For a Redis sto
 
 ## 5. Example — reported Redis incident
 
-See [Redis public case](templates/redis.case.yaml), [manifest](templates/redis.manifest.yaml), [private label](templates/redis.labels.yaml) and [restricted private label variant](templates/redis-restricted.labels.yaml). The manifest records unavailable sources because the excerpts have no replay artifacts. Draft label notes preserve the reported observations. An archived HTTP error, linked Redis evidence and timestamped service state are required before scoring the full case. Approve the restricted variant after verifying what remains supportable from its own visible records.
+See [Redis public case](templates/redis.case.yaml), [manifest](templates/redis.manifest.yaml), [private label](templates/redis.labels.yaml) and [restricted private label variant](templates/redis-restricted.labels.yaml). The manifest records unavailable sources because the excerpts have no replay artifacts. Draft label notes preserve the reported observations. An archived HTTP error, linked Redis evidence and timestamped service state are required before scoring the full case. Approve the restricted variant after verifying what remains supportable from its own visible records. These authoring examples sit outside the approved inputs. For a replay, use the following selection rules.
+
+## Milestone 1 input selection
+
+The evaluator starts from the SHA-256 digest recorded in the [review](08-milestone-1-readiness-review.md). Verify the bytes of [SHA256SUMS](../datasets/private/SHA256SUMS) before reading its entries. Every inventory path is relative to `datasets/`. Reject duplicate paths, aliases, symlinks, traversal, missing files and hash mismatches. Verify the [milestone selector](../datasets/private/milestone-1.yaml) against that inventory. Never discover cases by scanning folders or matching a catalog ID.
+
+1. Require exact equality between the inventory and the selector, its four referenced metadata files, each listed private label, and each selected public case, manifest and manifest artifact. The checksum file itself sits outside that set. Ignore unlisted working files. Reject any extra file supplied as input.
+2. Require matching case IDs, verified labels, reviewed verification, the specified counts, all six distinct source declarations and unique case-local artifact IDs and paths. Check record ID, source, timestamp and incident bounds against the manifest. An unavailable source must have zero artifacts. Check private references in the same case. Verify lineage and exactly one split per case. All shared captures, variants and historical donors belong to one group.
+3. Read the [knowledge manifest](../datasets/private/knowledge-manifest.yaml) in the evaluator. Resolve only its listed Markdown paths relative to the project root under `knowledge_base/vinyl_listen/`. Check whole-file hashes over original bytes, document ID, version, source repository and revision. Require exact ordered H2 headings, one per section key. Reject duplicate IDs, missing sections and additional index inputs. Cite `document_id#section-key` and retain the revision and document digest with each retrieval result. Include each section's source references.
+4. Pass the public report and only that case's bounded reads to a fresh investigation. Keep the corpus text and citation metadata available through retrieval. Keep inventory paths, expected answers, split membership, design documents and review notes evaluator-only. Use run, case and evidence ID together for runtime lookups. Verify every report citation against records or sections actually returned in that run.
+
+Any failed check blocks the run. Recompute the inventory and review its new digest whenever approved inputs change. Keep previous run identities tied to their original digests.
 
 ## 6. Case validation before execution
 

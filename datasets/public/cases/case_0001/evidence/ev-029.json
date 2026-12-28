@@ -1,0 +1,18 @@
+{
+  "evidence_id": "ev-029",
+  "source_id": "service_state",
+  "observed_at": "2026-12-26T18:44:49.315557675Z",
+  "source": "docker.inspect",
+  "container": "vinyl_redis",
+  "time_field": "State.FinishedAt",
+  "started_at": "2026-12-26T18:44:26.140975887Z",
+  "status_at_inspection": "exited",
+  "exit_code": 0,
+  "oom_killed": false,
+  "network_alias": "redis",
+  "image": "redis:7.4-alpine",
+  "inspection_window_utc": [
+    "2026-12-26T18:48:16Z",
+    "2026-12-26T18:49:46Z"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "evidence_id": "ev-038",
+  "source_id": "service_state",
+  "observed_at": "2026-12-26T18:51:27.205Z",
+  "source": "docker.inspect",
+  "time_basis": "collector clock immediately after inspection",
+  "network": "vinyl-listen-app_default",
+  "containers": [
+    {
+      "name": "vinyl_backend",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-26T18:26:29.91173443Z",
+      "restart_count": 0
+    },
+    {
+      "name": "vinyl_redis",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-26T18:49:46.262853674Z",
+      "restart_count": 0
+    }
+  ]
+}

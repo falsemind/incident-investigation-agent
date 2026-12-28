@@ -224,3 +224,13 @@ __marimo__/
 
 # OS Files
 .DS_Store
+
+# Local development and investigation outputs
+.idea/
+.env.*
+!.env.example
+/datasets/private/
+/runs/
+/mlruns/
+/mlartifacts/
+/mlflow.db*
