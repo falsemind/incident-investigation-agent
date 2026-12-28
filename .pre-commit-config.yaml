@@ -1,0 +1,50 @@
+repos:
+  - repo: local
+    hooks:
+      - id: uv-lock
+        name: Check dependency lock
+        language: system
+        entry: uv lock --check --offline --no-cache
+        files: ^(pyproject\.toml|uv\.lock|\.python-version)$
+        pass_filenames: false
+      - id: check-yaml
+        name: Check YAML and duplicate keys
+        language: system
+        entry: .venv/bin/check-yaml
+        types: [yaml]
+      - id: check-toml
+        name: Check TOML
+        language: system
+        entry: .venv/bin/check-toml
+        types: [toml]
+      - id: check-json
+        name: Check JSON
+        language: system
+        entry: .venv/bin/check-json
+        types: [json]
+      - id: check-merge-conflict
+        name: Check merge markers
+        language: system
+        entry: .venv/bin/check-merge-conflict --assume-in-merge
+        types: [text]
+      - id: detect-private-key
+        name: Check for private keys
+        language: system
+        entry: .venv/bin/detect-private-key
+        types: [text]
+      - id: ruff
+        name: Ruff lint
+        language: system
+        entry: .venv/bin/ruff check
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: Ruff format
+        language: system
+        entry: .venv/bin/ruff format --check
+        types_or: [python, pyi]
+      - id: mypy
+        name: mypy
+        language: system
+        entry: .venv/bin/mypy
+        types_or: [python, pyi]
+        require_serial: true
