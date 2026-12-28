@@ -1,0 +1,23 @@
+{
+  "evidence_id": "ev-045",
+  "source_id": "http_exchanges",
+  "observed_at": "2026-12-26T18:49:59.839315Z",
+  "source": "FastAPI TestClient in vinyl_backend",
+  "scope": "separate process with synthetic auth, empty SQLite in memory, isolated quota keys and actual configured Redis service",
+  "started_at": "2026-12-26T18:49:59.820857Z",
+  "duration_us": 18458,
+  "request_id": null,
+  "method": "GET",
+  "path": "/api/v1/collection/folders",
+  "status": 200,
+  "headers": {
+    "Retry-After": null,
+    "X-RateLimit-Limit": "300"
+  },
+  "body": {
+    "discogs_configured": false,
+    "folders": [],
+    "has_extra_folders": false
+  },
+  "limiter_warnings": []
+}

@@ -1,0 +1,29 @@
+{
+  "evidence_id": "ev-043",
+  "source_id": "http_exchanges",
+  "observed_at": "2026-12-26T18:49:34.656271Z",
+  "source": "FastAPI TestClient in vinyl_backend",
+  "scope": "separate process with synthetic auth, empty SQLite in memory, isolated quota keys and actual configured Redis service",
+  "started_at": "2026-12-26T18:49:34.647179Z",
+  "duration_us": 9092,
+  "request_id": null,
+  "method": "GET",
+  "path": "/api/v1/collection/import-sessions/active",
+  "status": 503,
+  "headers": {
+    "Retry-After": "60",
+    "X-RateLimit-Limit": "300"
+  },
+  "body": {
+    "error": {
+      "code": "quota_unavailable",
+      "message": "Device request limits are temporarily unavailable. Retry shortly."
+    }
+  },
+  "limiter_warnings": [
+    {
+      "message": "Redis rate limiter unavailable; allowing request policy=default",
+      "exception": "ConnectionError"
+    }
+  ]
+}

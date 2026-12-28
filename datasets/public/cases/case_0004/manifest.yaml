@@ -1,0 +1,92 @@
+schema_version: '0.1'
+case_id: case_0004
+sources:
+  - source_id: backend_logs
+    availability: available
+    coverage: partial
+    artifacts:
+      - evidence_id: ev-001
+        path: evidence/ev-001.json
+        format: json
+        provenance: historical
+        observed_at: '2026-12-26T19:30:10.463589671Z'
+      - evidence_id: ev-002
+        path: evidence/ev-002.json
+        format: json
+        provenance: historical
+        observed_at: '2026-12-26T19:30:10.463646087Z'
+      - evidence_id: ev-003
+        path: evidence/ev-003.json
+        format: json
+        provenance: historical
+        observed_at: '2026-12-26T19:30:10.463651837Z'
+      - evidence_id: ev-004
+        path: evidence/ev-004.json
+        format: json
+        provenance: historical
+        observed_at: '2026-12-26T19:30:10.463759921Z'
+  - source_id: access_logs
+    availability: available
+    coverage: partial
+    artifacts:
+      - evidence_id: ev-005
+        path: evidence/ev-005.json
+        format: json
+        provenance: historical
+        observed_at: '2026-12-26T19:30:10.475689462Z'
+      - evidence_id: ev-007
+        path: evidence/ev-007.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T19:45:33.470354334Z'
+      - evidence_id: ev-008
+        path: evidence/ev-008.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T19:45:33.519940792Z'
+      - evidence_id: ev-009
+        path: evidence/ev-009.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T19:45:34.683023168Z'
+      - evidence_id: ev-010
+        path: evidence/ev-010.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T19:45:34.728503835Z'
+      - evidence_id: ev-011
+        path: evidence/ev-011.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T19:45:34.792308543Z'
+      - evidence_id: ev-012
+        path: evidence/ev-012.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T19:45:34.820161168Z'
+  - source_id: service_state
+    availability: available
+    coverage: partial
+    artifacts:
+      - evidence_id: ev-006
+        path: evidence/ev-006.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T19:45:29.781422263Z'
+      - evidence_id: ev-013
+        path: evidence/ev-013.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T19:45:39.814795087Z'
+  - source_id: service_logs
+    availability: unavailable
+    coverage: unknown
+    artifacts: []
+  - source_id: configuration
+    availability: unavailable
+    coverage: unknown
+    artifacts: []
+  - source_id: http_exchanges
+    availability: unavailable
+    coverage: unknown
+    artifacts: []

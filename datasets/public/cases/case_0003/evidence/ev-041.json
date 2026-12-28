@@ -1,0 +1,10 @@
+{
+  "evidence_id": "ev-041",
+  "source_id": "service_state",
+  "observed_at": "2026-12-26T19:30:58.519075Z",
+  "source": "vinyl_backend diagnostic process",
+  "operation": "socket.getaddrinfo",
+  "host": "redis",
+  "port": 6379,
+  "result": "resolved"
+}

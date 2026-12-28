@@ -1,0 +1,13 @@
+{
+  "evidence_id": "ev-040",
+  "source_id": "configuration",
+  "observed_at": "2026-12-26T18:50:26.471399Z",
+  "source": "vinyl_backend fresh app import",
+  "inbound_rate_limit_enabled": true,
+  "inbound_rate_limit_backend": "redis",
+  "rate_limiter_fail_open": true,
+  "device_evidence_rate_limiter_fail_open": false,
+  "inbound_rate_limit_redis_timeout_seconds": 0.25,
+  "redis_host": "redis",
+  "redis_port": 6379
+}

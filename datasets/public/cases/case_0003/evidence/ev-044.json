@@ -1,0 +1,34 @@
+{
+  "evidence_id": "ev-044",
+  "source_id": "http_exchanges",
+  "observed_at": "2026-12-26T19:30:09.764892Z",
+  "source": "Pixel 8 · Vinyl Listen 1.0 (1)",
+  "scope": "Live Android HttpURLConnection, after the application read the response, selected response headers only",
+  "time_basis": "UTC on the ADB host at the response breakpoint",
+  "inspection_finished_at": "2026-12-26T19:30:10.387284Z",
+  "method": "GET",
+  "path": "/api/v1/collection/import-sessions/active",
+  "status": 503,
+  "request_id": null,
+  "duration_us": null,
+  "headers": {
+    "Date": "Sat, 26 Dec 2026 19:30:08 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "116",
+    "Retry-After": "60",
+    "X-RateLimit-Limit": "300",
+    "X-RateLimit-Remaining": "300",
+    "X-Request-ID": null,
+    "Request-ID": null,
+    "X-Correlation-ID": null,
+    "Traceparent": null
+  },
+  "body": {
+    "error": {
+      "code": "quota_unavailable",
+      "message": "Device request limits are temporarily unavailable. Retry shortly."
+    }
+  },
+  "body_text": "{\"error\":{\"code\":\"quota_unavailable\",\"message\":\"Device request limits are temporarily unavailable. Retry shortly.\"}}",
+  "body_capture": "Decoded error string read by the app"
+}

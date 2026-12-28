@@ -1,0 +1,10 @@
+{
+  "evidence_id": "ev-039",
+  "source_id": "configuration",
+  "observed_at": "2026-12-26T18:49:25.216411Z",
+  "source": "vinyl_backend fresh settings read",
+  "inbound_rate_limit_enabled": true,
+  "inbound_rate_limit_backend": "redis",
+  "inbound_rate_limit_redis_fail_open": true,
+  "inbound_rate_limit_redis_timeout_seconds": 0.25
+}

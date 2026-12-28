@@ -1,0 +1,8 @@
+{
+  "evidence_id": "ev-019",
+  "source_id": "backend_logs",
+  "observed_at": "2026-12-26T18:44:53.871510136Z",
+  "source": "vinyl_backend",
+  "excerpt": "2026-12-26 18:44:53,870 | WARNING | app.core.rate_limit | Redis rate limiter unavailable; allowing request policy=default",
+  "request_id": null
+}

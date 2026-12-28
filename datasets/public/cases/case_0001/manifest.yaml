@@ -1,0 +1,276 @@
+schema_version: '0.1'
+case_id: case_0001
+sources:
+  - source_id: access_logs
+    availability: available
+    coverage: partial
+    artifacts:
+      - evidence_id: ev-001
+        path: evidence/ev-001.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:32.963927292Z'
+      - evidence_id: ev-002
+        path: evidence/ev-002.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:32.977456251Z'
+      - evidence_id: ev-003
+        path: evidence/ev-003.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:32.995059251Z'
+      - evidence_id: ev-004
+        path: evidence/ev-004.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:33.055188709Z'
+      - evidence_id: ev-005
+        path: evidence/ev-005.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:45.117745423Z'
+      - evidence_id: ev-006
+        path: evidence/ev-006.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:53.735446927Z'
+      - evidence_id: ev-007
+        path: evidence/ev-007.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:53.877816261Z'
+      - evidence_id: ev-008
+        path: evidence/ev-008.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:45:15.253107673Z'
+      - evidence_id: ev-009
+        path: evidence/ev-009.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:45:53.809768386Z'
+      - evidence_id: ev-010
+        path: evidence/ev-010.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:45:53.918445761Z'
+      - evidence_id: ev-011
+        path: evidence/ev-011.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:46:53.893372511Z'
+      - evidence_id: ev-012
+        path: evidence/ev-012.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:46:53.986741552Z'
+      - evidence_id: ev-013
+        path: evidence/ev-013.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:25.357346261Z'
+      - evidence_id: ev-014
+        path: evidence/ev-014.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:46.432766299Z'
+      - evidence_id: ev-015
+        path: evidence/ev-015.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:51:00.265593430Z'
+      - evidence_id: ev-016
+        path: evidence/ev-016.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:51:00.281953389Z'
+      - evidence_id: ev-017
+        path: evidence/ev-017.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:51:00.322449597Z'
+      - evidence_id: ev-018
+        path: evidence/ev-018.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:51:00.350885014Z'
+      - evidence_id: ev-047
+        path: evidence/ev-047.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:32.926251126Z'
+      - evidence_id: ev-048
+        path: evidence/ev-048.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:53.827531511Z'
+      - evidence_id: ev-049
+        path: evidence/ev-049.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:51:00.214201514Z'
+  - source_id: backend_logs
+    availability: available
+    coverage: partial
+    artifacts:
+      - evidence_id: ev-019
+        path: evidence/ev-019.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:53.871510136Z'
+      - evidence_id: ev-020
+        path: evidence/ev-020.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:53.871538969Z'
+      - evidence_id: ev-021
+        path: evidence/ev-021.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:53.871546052Z'
+      - evidence_id: ev-022
+        path: evidence/ev-022.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:53.871582136Z'
+      - evidence_id: ev-023
+        path: evidence/ev-023.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:51:05Z'
+  - source_id: service_logs
+    availability: available
+    coverage: partial
+    artifacts:
+      - evidence_id: ev-024
+        path: evidence/ev-024.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:26.198570304Z'
+      - evidence_id: ev-027
+        path: evidence/ev-027.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:49.242261300Z'
+      - evidence_id: ev-028
+        path: evidence/ev-028.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:49.313648842Z'
+      - evidence_id: ev-034
+        path: evidence/ev-034.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:46.321215257Z'
+  - source_id: service_state
+    availability: available
+    coverage: partial
+    artifacts:
+      - evidence_id: ev-025
+        path: evidence/ev-025.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:31.178839500Z'
+      - evidence_id: ev-026
+        path: evidence/ev-026.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:49.242640259Z'
+      - evidence_id: ev-029
+        path: evidence/ev-029.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:49.315557675Z'
+      - evidence_id: ev-030
+        path: evidence/ev-030.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:49.400665967Z'
+      - evidence_id: ev-031
+        path: evidence/ev-031.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:44:49.407351217Z'
+      - evidence_id: ev-032
+        path: evidence/ev-032.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:07.532203Z'
+      - evidence_id: ev-033
+        path: evidence/ev-033.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:46.318500382Z'
+      - evidence_id: ev-035
+        path: evidence/ev-035.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:51.295265718Z'
+      - evidence_id: ev-036
+        path: evidence/ev-036.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:51.791Z'
+      - evidence_id: ev-037
+        path: evidence/ev-037.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:51.861785Z'
+      - evidence_id: ev-038
+        path: evidence/ev-038.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:51:27.205Z'
+  - source_id: configuration
+    availability: available
+    coverage: partial
+    artifacts:
+      - evidence_id: ev-039
+        path: evidence/ev-039.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:25.216411Z'
+      - evidence_id: ev-040
+        path: evidence/ev-040.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:50:26.471399Z'
+  - source_id: http_exchanges
+    availability: available
+    coverage: partial
+    artifacts:
+      - evidence_id: ev-041
+        path: evidence/ev-041.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:34.624010Z'
+      - evidence_id: ev-042
+        path: evidence/ev-042.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:34.647129Z'
+      - evidence_id: ev-043
+        path: evidence/ev-043.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:34.656271Z'
+      - evidence_id: ev-044
+        path: evidence/ev-044.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:59.820817Z'
+      - evidence_id: ev-045
+        path: evidence/ev-045.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:59.839315Z'
+      - evidence_id: ev-046
+        path: evidence/ev-046.json
+        format: json
+        provenance: captured
+        observed_at: '2026-12-26T18:49:59.844721Z'
+  - source_id: original_client_http
+    availability: unavailable
+    coverage: unknown
+    artifacts: []

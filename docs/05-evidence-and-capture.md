@@ -21,7 +21,7 @@
 | P1 | Snapshot ingestion | Import completion semantics, version metadata, previous-version availability and data coverage |
 | P1 | Diagnostics | Existing runbooks, correlation keys, log event meanings, normal vs exceptional behavior |
 
-Generate short, sanitized documents from the verified sources. Cite the code revision and owning symbol. Keep case-specific predictions, incident labels and this design review out of the agent corpus.
+The [knowledge manifest](../datasets/private/knowledge-manifest.yaml) pins nine sanitized documents with 27 sections. Each section cites the owning code. Update the document version and verify its citations when the source changes. Keep runtime observations, catalog IDs, expected answers and design reviews outside retrieval.
 
 ## 2. Runtime evidence inventory
 
@@ -83,7 +83,7 @@ Use simple existing Docker, log capture and Pytest facilities; avoid building a 
 
 ## 5. First incident: Redis capture checklist
 
-Already reported: Redis killed in Docker, GET `/api/v1/collection/import-sessions/active` returns 503, rate-limiter fail-open warning, Redis hostname resolution exception. Preserve the supplied excerpts as a starting point; the full capture has not yet been assembled.
+The approved Android capture includes the protected GET `/api/v1/collection/import-sessions/active`, two typed failures, three empty successes, backend exceptions, controls and Redis lifecycle evidence. The [review](08-milestone-1-readiness-review.md) records the capture limits. Use the checklist below for future reproductions.
 
 1. Start an isolated Compose project with `INBOUND_RATE_LIMIT_BACKEND=redis`, a URL resolving to its Redis service, and `INBOUND_RATE_LIMIT_REDIS_FAIL_OPEN=true`. Verify the backend and Redis are healthy before introducing the fault. Use an authenticated test account with a valid UUID `X-Client-Installation-Id`. An account with no active session gives a simple 204 baseline.
 2. Save a baseline for the protected active-session route, `/api/v1/health/` and a general-limiter-only account read such as `GET /api/v1/collection/folders`. Keep each HTTP status, response body and `Retry-After` where present. Obtain the effective config without exporting credentials.
@@ -120,7 +120,7 @@ Keep raw working captures outside the agent-visible directory; keep redacted rep
 
 ## 8. Capture gates before adapter design
 
-- **Redis first slice:** Capture one complete baseline/outage/recovery run. Preserve the typed 503, matched service observations, protected recovery and a general operation control. The reported excerpts remain provisional.
+- **Redis first slice:** The [approved cases](../datasets/private/milestone-1.yaml) cover the Android outage, a restricted view and a later successful refresh with historical errors. Keep the original draft outside the milestone. Preserve unknown request joins, device timings and pre-stop probe status.
 - **Discogs and snapshot:** Capture both source outcomes when scoring a compound diagnosis. Backend-only tests can validate the handoff contract. A full diagnosis of device authentication, upstream errors or submission loss needs device-side evidence.
 - **Job interruption:** Record the exact process or device action and the state immediately before and after it. Identify the poll or admission that observed or changed the stale state.
 - **Timeout and semantic cases:** Use an owned local stub or test fixture. Score model-side completion, corrupted ranking or release accuracy only when the run includes the necessary evidence.

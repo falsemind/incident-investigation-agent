@@ -1,0 +1,29 @@
+{
+  "evidence_id": "ev-048",
+  "source_id": "http_exchanges",
+  "observed_at": "2026-12-26T19:31:06.896111Z",
+  "source": "Pixel 8 · Vinyl Listen 1.0 (1)",
+  "scope": "Live Android HttpURLConnection, after the application read the response, selected response headers only",
+  "time_basis": "UTC on the ADB host at the response breakpoint",
+  "inspection_finished_at": "2026-12-26T19:31:07.548189Z",
+  "method": "GET",
+  "path": "/api/v1/collection/import-sessions/active",
+  "status": 204,
+  "request_id": null,
+  "duration_us": null,
+  "headers": {
+    "Date": "Sat, 26 Dec 2026 19:31:05 GMT",
+    "Content-Type": null,
+    "Content-Length": null,
+    "Retry-After": null,
+    "X-RateLimit-Limit": "300",
+    "X-RateLimit-Remaining": "296",
+    "X-Request-ID": null,
+    "Request-ID": null,
+    "X-Correlation-ID": null,
+    "Traceparent": null
+  },
+  "body": null,
+  "body_text": null,
+  "body_capture": "HTTP 204, no content"
+}

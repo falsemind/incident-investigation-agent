@@ -1,0 +1,10 @@
+schema_version: '0.1'
+case_id: case_0001
+reported_symptom: 'Looking up the active collection import session returned HTTP 503 on repeated attempts.'
+incident_window:
+  start: '2026-12-26T18:44:26Z'
+  end: '2026-12-26T18:51:28Z'
+  timezone: UTC
+correlation:
+  request_id: null
+  job_id: null

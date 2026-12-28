@@ -1,0 +1,10 @@
+{
+  "evidence_id": "ev-006",
+  "source_id": "service_state",
+  "observed_at": "2026-12-26T19:45:29.781422263Z",
+  "source": "docker.inspect State.Health.Log",
+  "container": "vinyl_redis",
+  "started_at": "2026-12-26T19:45:29.75100593Z",
+  "exit_code": 0,
+  "output": "PONG"
+}

@@ -1,0 +1,8 @@
+{
+  "evidence_id": "ev-029",
+  "source_id": "backend_logs",
+  "observed_at": "2026-12-26T19:30:10.463759921Z",
+  "source": "vinyl_backend",
+  "excerpt": "redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.",
+  "request_id": null
+}

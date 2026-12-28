@@ -1,0 +1,10 @@
+{
+  "evidence_id": "ev-036",
+  "source_id": "service_state",
+  "observed_at": "2026-12-26T18:49:51.791Z",
+  "source": "docker.exec",
+  "container": "vinyl_redis",
+  "command": "redis-cli ping",
+  "started_at": "2026-12-26T18:49:51.741Z",
+  "result": "PONG"
+}

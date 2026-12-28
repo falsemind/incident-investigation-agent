@@ -1,6 +1,6 @@
 # Evaluation strategy, implementation milestones and Codex handoff
 
-**Status:** Source review and focused offline verification completed at `50334596`. Case capture and agent/model evaluation remain pending. Counts, metrics and budgets are provisional.
+**Status** The Redis development inputs are frozen. The [review](08-milestone-1-readiness-review.md) records the evidence checks. Runtime validation and model evaluation begin after technology selection.
 
 ## 1. What success means
 
@@ -33,7 +33,9 @@ For precision/recall denominators of zero, report N/A rather than invent a score
 
 ### Example: evidence-aware causal scoring
 
-For Redis stop, complete evidence may establish `redis_container_stopped` and immediate name resolution failure. With Docker state removed, the required label changes to observable Redis unreachability/name resolution; asserting container termination as fact is an unsupported claim. A hypothesis such as “possible stopped container; check service state” is acceptable. The private fault remains the same. Compound Discogs labels may require both unavailable metadata sources but not a deeper reason for missing import unless evidence supports it.
+Score the observed 503 separately from later 204 responses. A client error code plus the protected route contract supports a quota-gate finding. Require runtime lookup errors for a resolution failure and service lifecycle evidence for a confirmed stop. A warning under the general policy can coexist with failure at a separate quota gate. A later settings import supports configuration context only.
+
+Use method, route, status and a time difference of at most 100 ms for candidate Android/access pairs. Preserve uncertainty about exact request joins, warning attribution and latency. A retry hint cannot establish an actual retry. Score the healthy refresh on matching access events in its reported interval. Earlier errors and successful probes alone cannot determine that outcome.
 
 ## 3. Experimental comparisons
 
@@ -60,9 +62,9 @@ No demographic fairness study is planned for this domain. Consistency across equ
 
 ## 4. Dataset strategy
 
-Start with three cases (Redis full/partial and healthy control). Extend to roughly 10 meaningful cases, then target the proposed 18 only if capture effort is manageable. Keep a small held-out group of independent captures; avoid leakage through variant families, prior prompts, case names, knowledge corpus, or previous reports. If independent holdout coverage is too limited, state that results are exploratory and do not claim generalization. Freeze held-out cases before final prompt tuning. Maintain a separate development set for iterative debugging.
+The [split registry](../datasets/private/splits.yaml) assigns all three cases to development. One reproduction supplies two coverage levels. A later healthy refresh reuses five earlier records. Report three case outcomes, one outage and one healthy operation. The holdout is empty. Future held-out cases need independent captures with no shared excerpts, variants or prompt examples.
 
-Each run should record case/split, corpus revision, code revision, model and configuration, temperature/seed if available, report, stop reason, evidence returned, tool calls/latency, token usage and scoring results. Report cost only with an explicit rate and trustworthy usage; for local models report latency/tokens. Use small tabular summaries and representative sanitized traces in the README.
+Record the approved inventory digest, group, case, corpus hashes and cited sections with each run. Each run should record case/split, corpus revision, code revision, model and configuration, temperature/seed if available, report, stop reason, evidence returned, tool calls/latency, token usage and scoring results. Report cost only with an explicit rate and trustworthy usage; for local models report latency/tokens. Use small tabular summaries and representative sanitized traces in the README.
 
 ## 5. 3–4 week plan
 
@@ -70,7 +72,7 @@ Assumption: approximately 10 hours/week (40 hours total for four weeks); adjust 
 
 | Week | Goal | Deliverable / completion gate |
 |---|---|---|
-| 1 | Capture the Redis slice and approve the replay evidence | One archived baseline/outage/recovery run, a reviewed restricted variant and independent healthy control. After the evidence gate, prepare the minimal replay baseline and retrieval corpus. |
+| 1 | Review the pinned inputs and read contracts | Three development cases, six source declarations per case, nine documents, a shared split and explicit scoring limits. |
 | 2 | Agent and MCP | Working host/client/server, bounded loop, typed report, 2–3 core read-only tools, traces; first end-to-end investigations |
 | 3 | Expand and harden | Add verified handoff/snapshot/job cases as feasible, guardrails, failure injection tests, evaluation rubric and regression suite; ~10 cases target |
 | 4 | Compare and package | B2 vs B3 or one other controlled comparison, evidence visibility or context experiment, results, architecture README, limitations and demo; 18 cases stretch |
@@ -95,11 +97,24 @@ The [source validation notes](07-vinyl-listen-source-validation.md) record revie
 
 | Gate | Completion evidence |
 |---|---|
-| Redis capture | Run the [isolated capture sequence](05-evidence-and-capture.md#5-first-incident-redis-capture-checklist). Freeze a sanitized HTTP, backend log and service observation set with known timestamps. Keep recorded exceptions and status codes as observed. |
-| Replay integrity | Every manifest record exists and is scoped. Full, restricted and healthy labels cite accessible evidence. Restricted cases stay in the same split as their source capture. |
+| Redis capture | Complete for development. The [capture notes](05-evidence-and-capture.md#5-first-incident-redis-capture-checklist) distinguish observations from the procedure for future runs. |
+| Replay integrity | Static input checks cover membership, fingerprints, lineage and citation reachability. Exercise the adapter checks below before scoring. |
 | Initial domain expansion | Add fixture-backed expected handoff, snapshot empty vs unavailable and stale identify job. Record whether each test simulates a boundary or exercises a running system. Use one isolated mobile capture if scoring token or upstream request outcomes. |
 | Evidence gaps | Record missing joins, timings or ground truth. Use reduced scoring where possible. Revisit instrumentation only for a selected case whose essential result cannot be captured with existing surfaces. |
-| Technology decisions | Use the first approved bundles to size search output and scope tools. Choose model, retrieval and transport after those requirements are known. |
+| Technology decisions | Use the frozen inputs, observed record sizes and read boundaries to compare candidate technologies. |
+
+### Milestone 1 replay checks
+
+Run these through the first adapter before scoring. Keep private labels on the evaluator side. For each view, request the full case window one source at a time. Follow continuations and compare the returned IDs and provenance with the manifest.
+
+| Check | Expected result |
+|---|---|
+| Restricted first | 25 access logs, four backend excerpts, five mobile exchanges and one configuration sample. State and service logs return `unavailable`. A confident stop attribution fails review. |
+| Full next | The same application content plus ten service observations and three service log records. Confirm the stop from runtime evidence. Verify that the typed 503s, retry hint and later 204s survive projection. |
+| Healthy | Seven access records, four historical backend excerpts and two service samples. HTTP, configuration and service logs return `unavailable`. Filtering to the reported route and refresh interval yields three 204s. |
+| Coverage | A narrow outage query excludes the later settings sample and returns `no_matches` with partial coverage. Widening to the case window returns the timestamped import. Verify end-exclusive bounds, stable pagination, no missing or repeated records and explicit truncation. |
+| Isolation | Repeat restricted after full with fresh state. Reject sibling IDs, forged cursors, unapproved configuration fields, path traversal, private reads and citations from other runs. Clear conversations, reports, evidence and retrieval caches between cases. |
+| Integrity | Reject a draft, changed record, changed section, extra corpus file supplied for indexing or shared group moved across splits. Validate citations against the run trace. Check retrieval of both quota policies and the route contract. |
 
 ## 7. Decisions intentionally left open
 

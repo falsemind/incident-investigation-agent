@@ -1,0 +1,11 @@
+{
+  "evidence_id": "ev-024",
+  "source_id": "access_logs",
+  "observed_at": "2026-12-26T19:31:06.799625294Z",
+  "source": "vinyl_backend",
+  "method": "GET",
+  "path": "/api/v1/collection/folders",
+  "protocol": "HTTP/1.1",
+  "status": 200,
+  "request_id": null
+}

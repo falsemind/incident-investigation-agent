@@ -1,0 +1,7 @@
+{
+  "evidence_id": "ev-028",
+  "source_id": "service_logs",
+  "observed_at": "2026-12-26T18:44:49.313648842Z",
+  "source": "vinyl_redis",
+  "message": "Redis is now ready to exit, bye bye..."
+}

@@ -1,0 +1,42 @@
+{
+  "evidence_id": "ev-023",
+  "source_id": "backend_logs",
+  "observed_at": "2026-12-26T18:51:05Z",
+  "source": "vinyl_backend",
+  "aggregation": "Counts of matching lines in the closed-open UTC intervals below. Boundaries rounded to whole seconds.",
+  "fields": [
+    "start_utc",
+    "end_utc",
+    "default_redis_fail_open_warnings",
+    "redis_name_resolution_errors",
+    "health_get_200",
+    "collection_active_gets"
+  ],
+  "counts": [
+    [
+      "18:44:26",
+      "18:44:49",
+      0,
+      0,
+      1,
+      2
+    ],
+    [
+      "18:44:49",
+      "18:49:46",
+      12,
+      12,
+      10,
+      3
+    ],
+    [
+      "18:49:46",
+      "18:51:05",
+      0,
+      0,
+      3,
+      2
+    ]
+  ],
+  "date_utc": "2026-12-26"
+}

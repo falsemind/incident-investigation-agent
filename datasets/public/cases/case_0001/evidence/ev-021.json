@@ -1,0 +1,8 @@
+{
+  "evidence_id": "ev-021",
+  "source_id": "backend_logs",
+  "observed_at": "2026-12-26T18:44:53.871546052Z",
+  "source": "vinyl_backend",
+  "excerpt": "File \"/app/backend/app/core/rate_limit.py\", line 206, in acquire",
+  "request_id": null
+}
