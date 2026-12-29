@@ -2,7 +2,7 @@
 
 This project explores how an AI assistant can investigate a software incident using captured evidence and service documentation. The first investigation replays a Redis incident from Vinyl Listen. The goal is to explain what happened, cite the records behind each claim and identify what further evidence would resolve any uncertainty.
 
-**Current status** — The development environment, incident contracts and Redis development set are ready. The next step is a read-only replay adapter. The investigation CLI and automated test suite are still planned.
+**Current status** — [Phase 1C](docs/10-implementation-plan.md#1c--run-one-model-and-score-it) runs and scores the fixed-input baseline offline. The hosted adapter has mock coverage. Live Luna comparison and manual claim review are pending.
 
 ## Set up on macOS or Linux
 
@@ -38,7 +38,33 @@ uv pip check
 .venv/bin/pre-commit run --all-files
 ```
 
-Update [pyproject.toml](pyproject.toml) and regenerate `uv.lock` with `uv lock` when changing dependencies. Commit both files together. Run `.venv/bin/pytest` once the replay tests land.
+Update [pyproject.toml](pyproject.toml) and regenerate `uv.lock` with `uv lock` when changing dependencies. Commit both files together.
+
+## Verify replay and the fixed baseline offline
+
+Run `.venv/bin/pytest -q` to exercise synthetic replay checks. A public checkout skips the tests that require the private evaluator bundle. Use the following command for the full milestone gate.
+
+```sh
+.venv/bin/pytest -q --require-reviewed
+```
+
+Expect all checks to pass with zero skips. The gate needs the reviewed files under `datasets/private/`, the selected public cases and the approved knowledge documents. It runs without model credentials, live services or network calls.
+
+### Inspect the fixed input
+
+From the project root, generate the three reviewed fixtures locally.
+
+```sh
+PYTHONPATH=src .venv/bin/python -m evaluations.baseline
+```
+
+Under `runs/b0-redis-v1/`, each case gets two files. Only `excerpt.json` supplies model context. The local `ledger.json` records the SHA-256 digest, byte count, inventory digest and visible and omitted IDs. Keep the directory name and ledger out of prompts.
+
+An identical rerun reuses the existing fixtures. If the bytes differ, inspect the inputs and selection rule before versioning a new experiment. See the [Phase 1B checks](docs/10-implementation-plan.md#1b--freeze-the-input-and-report) for the expected timelines.
+
+If verification fails, restore the reviewed files and compare the inventory with the [approved digest](docs/08-milestone-1-readiness-review.md#approved-input-digest). A changed dataset requires a new review.
+
+The evaluator verifies the entire release before opening a session. Each session receives one public case and its projected sources. The evaluator retains labels, lineage and the citation trace. The reader accepts typed queries within the case window and returns bounded pages. Follow each continuation with the original query. A missing source and a search returning zero records have distinct statuses.
 
 ## How an investigation will work
 
@@ -48,6 +74,28 @@ Update [pyproject.toml](pyproject.toml) and regenerate `uv.lock` with `uv lock` 
 4. The host validates the structured report and checks citations against records returned during the run. The evaluator separately scores whether those records support the diagnosis.
 
 The first experiment compares a fixed excerpt, retrieval, a fixed tool sequence and adaptive tool selection. The full, restricted and healthy Redis cases share one development group. The restricted view tests whether the agent leaves the cause open when service evidence is missing. See the [evaluation plan](docs/06-evaluation-and-plan.md) for acceptance checks.
+
+## Run the B0 baseline offline
+
+From the project root, use the reviewed development bundle and the scripted provider.
+
+```sh
+uv run --no-sync python -m evaluations.runner --split development --case case_0002 --config b0 --provider fake
+```
+
+Expect `case_0002 fake valid calls=1` followed by a fresh run ID. Replace `--case case_0002` with `--all` for the three approved views. Each investigation has a separate directory under `runs/`. The scripted provider cites observed HTTP responses and abstains from diagnosis. It makes zero network calls and costs $0.
+
+| Local file | What to check |
+| --- | --- |
+| `config.json` | Source revision, code fingerprint, prompt and schema digests, model and starting limits |
+| `ledger.json` | Exact excerpt digest, byte count, visible evidence IDs and omissions |
+| `events.jsonl` | Attempt order, timing, token counts, estimated cost in billionths of a dollar and stop reason |
+| `report.json` | Validated report when generation succeeds |
+| `private/score.json` | Evaluator-only status checks, citation validity, errors and pending manual review |
+
+Exit code 0 means all selected reports passed validation. Code 1 means at least one case failed or hit a limit. Code 2 means setup or input validation failed. A valid abstention counts as a completed report. Fake scores stay outside model comparisons.
+
+Hosted mode requires `--provider openai`, `--approve-hosted`, positive `--max-tokens` and `--max-usd` limits, and a shell-provided `OPENAI_API_KEY`. [Review the exact excerpt](#inspect-the-fixed-input) and verify current API rates before approving any transfer. The runner shares the ceilings across cases and repairs in a single command. Each new invocation starts a new allowance.
 
 ## Models and local tracing
 
@@ -69,6 +117,7 @@ Follow the [input selection contract](docs/04-incident-yaml-contracts.md#milesto
 
 ## Project guides
 
+- [Implementation plan](docs/10-implementation-plan.md) — Start with one offline replay and follow the four investigation experiments.
 - [Overview and scope](docs/00-project-overview.md) · [Incident catalog](docs/01-incident-catalog.md)
 - [Agent architecture](docs/02-agent-architecture.md) · [Planned repository structure](docs/03-repository-structure.md)
 - [Evidence capture](docs/05-evidence-and-capture.md) · [Vinyl Listen source validation](docs/07-vinyl-listen-source-validation.md)
