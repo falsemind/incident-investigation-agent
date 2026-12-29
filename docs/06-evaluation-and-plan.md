@@ -66,16 +66,16 @@ The [split registry](../datasets/private/splits.yaml) assigns all three cases to
 
 Record the approved inventory digest, group, case, corpus hashes and cited sections with each run. Each run should record case/split, corpus revision, code revision, model and configuration, temperature/seed if available, report, stop reason, evidence returned, tool calls/latency, token usage and scoring results. Report cost only with an explicit rate and trustworthy usage; for local models report latency/tokens. Use small tabular summaries and representative sanitized traces in the README.
 
-## 5. 3–4 week plan
+## 5. Implementation order
 
-Assumption: approximately 10 hours/week (40 hours total for four weeks); adjust to actual availability. Target a usable vertical slice every week. Initial code/data verification is the first task, not a multi-week design phase.
+Follow the [implementation plan](10-implementation-plan.md) for the current sequence and acceptance checks. Treat 40 hours as an initial time budget. Review scope after each working comparison.
 
-| Week | Goal | Deliverable / completion gate |
+| Phase | Goal | Deliverable / completion gate |
 |---|---|---|
-| 1 | Review the pinned inputs and read contracts | Three development cases, six source declarations per case, nine documents, a shared split and explicit scoring limits. |
-| 2 | Agent and MCP | Working host/client/server, bounded loop, typed report, 2–3 core read-only tools, traces; first end-to-end investigations |
-| 3 | Expand and harden | Add verified handoff/snapshot/job cases as feasible, guardrails, failure injection tests, evaluation rubric and regression suite; ~10 cases target |
-| 4 | Compare and package | B2 vs B3 or one other controlled comparison, evidence visibility or context experiment, results, architecture README, limitations and demo; 18 cases stretch |
+| 1 · B0 | LLM only | Verified replay, fixed excerpt, validated report and first scored runs |
+| 2 · B1 | Retrieval | Compare the same evidence with and without retrieved knowledge |
+| 3 · B2 | Deterministic workflow | Four read-only MCP tools, fixed collection order and a reproducible evidence trail |
+| 4 · B3 | Agentic investigation | Compare adaptive and fixed reads under equal limits. Publish results, limitations and a demo. |
 
 If only three weeks are available, cut historical VLM reconstruction, live MCP adapter, extra tools and optimization experiments first. Keep one model, one retrieval configuration and a simple evaluation harness. Do not spend disproportionate time adding infrastructure. Approximately 25% effort knowledge/context, 25% agent/MCP, 20% evaluation, 15% guardrails/reliability, 10% observability, 5% efficiency is a rough learning allocation, not rigid scheduling. Start measuring/evaluating in week one.
 
